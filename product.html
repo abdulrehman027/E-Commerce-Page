@@ -1,0 +1,459 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>product1</title>
+     <link rel="stylesheet" href="style.css">
+    <link
+   href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+   rel="stylesheet">
+   <link rel="stylesheet" href="cart.css">
+   <style>
+     * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+.navbar {
+    width: 100%;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+    background-color: #fff;
+    z-index: 1000;
+    position: sticky;
+    top:0;
+}
+
+.logo img {
+    width: 85px;
+    height: 40px;
+    display: block;
+}
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+.nav-links a {
+    text-decoration: none;
+    color: #555;
+    font-size: 12px;
+    transition: 0.3s;
+}
+.nav-links a:hover {
+    color: black;
+}
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.nav-right a {
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+}
+.nav-right i{
+    font-size:15px;
+}
+
+.nav-right .bag-icon {
+    font-size: 32px;
+}
+
+.bag-icon {
+    position: relative;
+}
+
+.product-details {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    align-items: start;
+}
+
+.product-gallery {
+    width: 100%;
+}
+
+.main-image {
+    width: 100%;
+    height: 600px;
+    background: #f5f5f5;
+}
+
+.main-image img {
+    width: 92%;
+    height: 100%;
+    object-fit:contain;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 350px;
+    object-fit:contain;
+    display: block;
+    background: #f5f5f5;
+}
+
+.product-info {
+    padding: 50px 7% 40px;
+}
+
+.product-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-top:15px;
+    margin-left: 15px;
+}
+
+.product-heading h1 {
+    font-size: 30px;
+    font-weight: 500;
+    text-transform: uppercase;
+    max-width: 400px;
+    line-height: 1.2;
+}
+
+/* .stock {
+    white-space: nowrap;
+    font-size: 13px;
+    color: #888;
+    margin-top: 2px;
+} 
+
+ .green-dot {
+    display: flex;
+    justify-content: space-between;
+    width: 7px;
+    height: 7px;
+    background: #35ae57;
+    border-radius: 50%;
+    margin-right: 5px;
+} */
+
+.product-info h2 {
+    font-size: 26px;
+    font-weight: 500;
+    margin-top: 30px;
+    margin-left:16px;
+}
+
+.color-section {
+    margin-top: 40px;
+}
+
+.color-section p {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 10px;
+    margin-left: 19px;
+}
+
+.color-options {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: 19px;
+}
+
+.color-circle {
+    width: 25px;
+    height: 25px;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.color-circle::after {
+    content: "";
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+}
+
+.black::after {
+    background: black;
+}
+
+
+.red::after {
+    background: red;
+}
+
+.white::after {
+    background: white;
+    border: 1px solid #ccc;
+}
+
+.grey::after {
+    background: grey;
+}
+
+.brown::after {
+    background: brown;
+}
+
+.color-circle:hover {
+    border-color: black;
+}
+
+
+
+.size-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 35px;
+    margin-left:15px;
+}
+
+.size-heading p {
+    font-size: 14px;
+    color: #777;
+}
+
+.size-heading a {
+    color: #222;
+    font-size: 13px;
+}
+
+.sizes {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    margin-left: 15px;
+}
+
+.sizes button{
+    width: 52px;
+    height: 38px;
+    border: none;
+    border-radius: 25px;
+    background: #f4f4f4;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.sizes button:first-child {
+    border: 1px solid black;
+    background: white;
+}
+
+.sizes button:hover {
+    background: black;
+    color: white;
+}
+
+.purchase-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 38px;
+    margin-left:15px;
+}
+
+.purchase-buttons button {
+    width: 50%;
+    height: 39px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.add-cart {
+    background: black;
+    color: white;
+    border: 1px solid black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+}
+
+.buy-now {
+    background: white;
+    border: 1px solid black;
+    color: black;
+}
+
+.product-accordion {
+    margin-top: 30px;
+    margin-left: 16px;
+}
+
+.product-accordion details {
+    border-bottom: 1px solid #ddd;
+    padding: 18px 0;
+}
+
+.product-accordion summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+}
+
+.product-accordion summary::-webkit-details-marker {
+    display: none;
+}
+
+.product-accordion summary::after {
+    content: "+";
+}
+
+.product-accordion details[open] summary::after {
+    content: "−";
+}
+
+.product-accordion details p {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+.nav-right i {
+    cursor: pointer;
+}
+
+   </style>
+</head>
+<body>
+     <header class="navbar">
+        
+        <div class="logo">
+            <a href="#">
+                <img src="https://oneapparel.pk/cdn/shop/files/Layer_1.svg?v=1797004073&width=85"
+                    alt="ONE Apparel Logo">
+            </a>
+        </div>
+        
+        <nav class="nav-links">
+
+            <a href="#">Men</a>
+            <a href="#">Women</a>
+            <a href="#">Kids</a>
+            <a href="#">Winter 26</a>
+            <a href="#">Community</a>
+            <a href="#">Corporate</a>
+            <a href="#">About</a>
+        </nav>
+        <div class="nav-right">
+           <a href="#">Contact</a>
+                <button class="bag-btn">
+    <i class="ri-shopping-bag-line"></i>
+    <span id="bagCount">0</span>
+</button>
+        </div>
+    </header>
+     <section class="product-details">
+        <div class="product-gallery">
+
+            <div class="main-image">
+                <img id="productImage" src="" alt="Product image">
+            </div>
+
+           <div class="gallery-grid" id="thumbnailImages">
+                <img  src="" alt="Product View 1">
+                <img  src="" alt="Product View 2">
+                <img  src="" alt="Product View 3">
+                <img  src="" alt="Product View 4">
+                 
+            </div>
+        </div>
+
+        <div class="product-info">
+            <div class="product-heading">
+                <h1 id="productName"></h1>
+            </div>
+
+            <h2 id="productPrice">Rs.9,999</h2>
+           <div class="color-section"> 
+           <p id="productColor">Black</p>
+
+           <div class="color-options">
+          <span class="color-circle black" data-color="Black"></span>
+          <span class="color-circle red" data-color="Red"></span>
+           <span class="color-circle white" data-color="White"></span>
+           <span class="color-circle grey" data-color="Grey"></span>
+           <span class="color-circle brown" data-color="Brown"></span>
+          </div>
+        </div>
+
+
+
+            <div class="size-heading">
+
+                <p><span>Size</span></p>
+                <a href="#">Size Guide</a>
+            </div>
+            <div class="sizes">
+
+                <button>S</button>
+                <button>M</button>
+                <button>L</button>
+                <button>XL</button>
+                <button>2XL</button>
+            </div>
+
+            <div class="purchase-buttons">
+                <button class="add-cart">
+                    Add to cart 
+                </button>
+                <button class="buy-now">
+                    Buy now
+                </button>
+            </div>
+
+            <div class="product-accordion">
+
+                <details open>
+                    <summary>
+                        Product Description
+                    </summary>
+
+                     <p id="productDescription"></p>
+                </details>
+                <details>
+                    <summary>
+                        Deliveries & Return
+                    </summary>
+                    <p>
+                        Delivery and return information will be displayed here.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+
+ <script src="script.js"></script>
+<script src="cart.js"></script>
+
+</body>
+</html> 
